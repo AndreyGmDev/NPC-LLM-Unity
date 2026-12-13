@@ -1,8 +1,8 @@
-using UnityEngine;
+Ôªøusing UnityEngine;
 
 /// <summary>
-/// Controla uma c·psula como personagem NPC, com patrulha entre pontos
-/// e capacidade de perseguir o jogador quando ele entra no raio de detecÁ„o.
+/// Controla uma c√°psula como personagem NPC, com patrulha entre pontos
+/// e capacidade de perseguir o jogador quando ele entra no raio de detec√ß√£o.
 /// Requer um componente CharacterController no mesmo GameObject.
 /// </summary>
 [RequireComponent(typeof(CharacterController))]
@@ -16,7 +16,7 @@ public sealed class NpcCapsuleController : MonoBehaviour
         Idle
     }
 
-    [Header("ReferÍncias")]
+    [Header("Refer√™ncias")]
     [SerializeField] private Transform player;
     [SerializeField] private Transform[] patrolPoints;
     [SerializeField] private NpcDialogue dialogue;
@@ -30,7 +30,7 @@ public sealed class NpcCapsuleController : MonoBehaviour
     [SerializeField] private float waypointTolerance = 0.2f;
     [SerializeField] private float waitTimeAtPoint = 1.5f;
 
-    [Header("DetecÁ„o do jogador")]
+    [Header("Detec√ß√£o do jogador")]
     [SerializeField] private float chaseRadius = 6f;
     [SerializeField] private float stopChaseRadius = 9f;
 
@@ -40,6 +40,7 @@ public sealed class NpcCapsuleController : MonoBehaviour
 
     private CharacterController controller;
     private Vector3 velocity;
+    private Vector3 horizontalVelocity;
     private int currentPatrolIndex;
     private float waitTimer;
     private float conversationCooldownTimer;
@@ -63,7 +64,7 @@ public sealed class NpcCapsuleController : MonoBehaviour
 
     private void Update()
     {
-        ApplyGravity();
+        horizontalVelocity = Vector3.zero;
 
         if (conversationCooldownTimer > 0f)
             conversationCooldownTimer -= Time.deltaTime;
@@ -82,15 +83,17 @@ public sealed class NpcCapsuleController : MonoBehaviour
             case State.Idle:
                 break;
         }
+
+        ApplyMovement();
     }
 
-    private void ApplyGravity()
+    private void ApplyMovement()
     {
         if (controller.isGrounded && velocity.y < 0f)
             velocity.y = -2f;
 
         velocity.y += gravity * Time.deltaTime;
-        controller.Move(new Vector3(0f, velocity.y, 0f) * Time.deltaTime);
+        controller.Move((horizontalVelocity + Vector3.up * velocity.y) * Time.deltaTime);
     }
 
     private void UpdateState()
@@ -176,7 +179,7 @@ public sealed class NpcCapsuleController : MonoBehaviour
         direction.Normalize();
         RotateTowards(direction);
 
-        controller.Move(direction * (moveSpeed * Time.deltaTime));
+        horizontalVelocity = direction * moveSpeed;
     }
 
     private void FaceTarget(Vector3 destination)
