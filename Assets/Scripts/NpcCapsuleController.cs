@@ -1,61 +1,37 @@
 ﻿using UnityEngine;
+using UnityEngine.AI;
 
-/// <summary>
-/// Controla uma cápsula como personagem NPC, com patrulha entre pontos
-/// e capacidade de perseguir o jogador quando ele entra no raio de detecção.
-/// Requer um componente CharacterController no mesmo GameObject.
-/// </summary>
-[RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(NavMeshAgent))]
 public sealed class NpcCapsuleController : MonoBehaviour
 {
-    private enum State
-    {
-        Patrolling,
-        Chasing,
-        Talking,
-        Idle
-    }
-
     [Header("Referências")]
     [SerializeField] private Transform player;
-    [SerializeField] private Transform[] patrolPoints;
     [SerializeField] private NpcDialogue dialogue;
 
-    [Header("Movimento")]
-    [SerializeField] private float moveSpeed = 3f;
+    [Header("Seguir")]
+    [SerializeField, Min(0.5f)] private float followDistance = 2.5f;
+    [SerializeField, Min(0.05f)] private float repathInterval = 0.2f;
     [SerializeField] private float rotationSpeed = 8f;
-    [SerializeField] private float gravity = -9.81f;
-
-    [Header("Patrulha")]
-    [SerializeField] private float waypointTolerance = 0.2f;
-    [SerializeField] private float waitTimeAtPoint = 1.5f;
-
-    [Header("Detecção do jogador")]
-    [SerializeField] private float chaseRadius = 6f;
-    [SerializeField] private float stopChaseRadius = 9f;
 
     [Header("Conversa")]
-    [SerializeField] private float talkRadius = 1.8f;
+    [SerializeField, Min(0.5f)] private float greetDistance = 3f;
     [SerializeField] private float conversationCooldown = 15f;
 
-    private CharacterController controller;
-    private Vector3 velocity;
-    private Vector3 horizontalVelocity;
-    private int currentPatrolIndex;
-    private float waitTimer;
+    private NavMeshAgent agent;
+    private float repathTimer;
     private float conversationCooldownTimer;
     private bool hasGreetedThisEncounter;
-    private State currentState = State.Patrolling;
 
     private void Awake()
     {
-        controller = GetComponent<CharacterController>();
+        agent = GetComponent<NavMeshAgent>();
+        agent.stoppingDistance = followDistance;
 
         if (player == null)
         {
-            var playerObj = GameObject.FindGameObjectWithTag("Player");
-            if (playerObj != null)
-                player = playerObj.transform;
+            var playerObject = GameObject.FindGameObjectWithTag("Player");
+            if (playerObject != null)
+                player = playerObject.transform;
         }
 
         if (dialogue == null)
@@ -64,153 +40,75 @@ public sealed class NpcCapsuleController : MonoBehaviour
 
     private void Update()
     {
-        horizontalVelocity = Vector3.zero;
-
         if (conversationCooldownTimer > 0f)
             conversationCooldownTimer -= Time.deltaTime;
 
-        UpdateState();
+        if (player == null || !agent.isOnNavMesh)
+            return;
 
-        switch (currentState)
-        {
-            case State.Patrolling:
-                Patrol();
-                break;
-            case State.Chasing:
-                Chase();
-                break;
-            case State.Talking:
-            case State.Idle:
-                break;
-        }
-
-        ApplyMovement();
+        FollowPlayer();
+        UpdateGreeting();
     }
 
-    private void ApplyMovement()
+    private void FollowPlayer()
     {
-        if (controller.isGrounded && velocity.y < 0f)
-            velocity.y = -2f;
+        repathTimer -= Time.deltaTime;
+        if (repathTimer > 0f)
+            return;
 
-        velocity.y += gravity * Time.deltaTime;
-        controller.Move((horizontalVelocity + Vector3.up * velocity.y) * Time.deltaTime);
+        repathTimer = repathInterval;
+        agent.SetDestination(player.position);
     }
 
-    private void UpdateState()
+    private void UpdateGreeting()
     {
-        if (player == null)
+        float distance = HorizontalDistance(transform.position, player.position);
+
+        if (distance > greetDistance + 0.5f)
         {
-            currentState = patrolPoints.Length > 0 ? State.Patrolling : State.Idle;
-            return;
-        }
-
-        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
-
-        if (distanceToPlayer <= talkRadius)
-        {
-            if (currentState != State.Talking)
-            {
-                FaceTarget(player.position);
-
-                if (!hasGreetedThisEncounter && conversationCooldownTimer <= 0f && dialogue != null)
-                {
-                    dialogue.StartConversation();
-                    hasGreetedThisEncounter = true;
-                    conversationCooldownTimer = conversationCooldown;
-                }
-            }
-
-            currentState = State.Talking;
-            return;
-        }
-
-        if (distanceToPlayer > talkRadius + 0.5f)
             hasGreetedThisEncounter = false;
-
-        if (currentState == State.Chasing && distanceToPlayer > stopChaseRadius)
-        {
-            currentState = patrolPoints.Length > 0 ? State.Patrolling : State.Idle;
-        }
-        else if (currentState != State.Chasing && distanceToPlayer <= chaseRadius)
-        {
-            currentState = State.Chasing;
-        }
-    }
-
-    private void Patrol()
-    {
-        if (patrolPoints == null || patrolPoints.Length == 0)
-            return;
-
-        Transform target = patrolPoints[currentPatrolIndex];
-        Vector3 toTarget = target.position - transform.position;
-        toTarget.y = 0f;
-
-        if (toTarget.magnitude <= waypointTolerance)
-        {
-            waitTimer += Time.deltaTime;
-            if (waitTimer >= waitTimeAtPoint)
-            {
-                waitTimer = 0f;
-                currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;
-            }
             return;
         }
 
-        MoveTowards(target.position);
-    }
-
-    private void Chase()
-    {
-        if (player == null)
+        if (distance > greetDistance)
             return;
 
-        MoveTowards(player.position);
+        if (agent.velocity.sqrMagnitude < 0.01f)
+            FaceTarget(player.position);
+
+        if (hasGreetedThisEncounter || conversationCooldownTimer > 0f || dialogue == null)
+            return;
+
+        dialogue.StartConversation();
+        hasGreetedThisEncounter = true;
+        conversationCooldownTimer = conversationCooldown;
     }
 
-    private void MoveTowards(Vector3 destination)
+    private void FaceTarget(Vector3 target)
     {
-        Vector3 direction = destination - transform.position;
+        Vector3 direction = target - transform.position;
         direction.y = 0f;
 
         if (direction.sqrMagnitude < 0.0001f)
             return;
 
-        direction.Normalize();
-        RotateTowards(direction);
-
-        horizontalVelocity = direction * moveSpeed;
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
     }
 
-    private void FaceTarget(Vector3 destination)
+    private static float HorizontalDistance(Vector3 a, Vector3 b)
     {
-        Vector3 direction = destination - transform.position;
-        direction.y = 0f;
-
-        if (direction.sqrMagnitude < 0.0001f)
-            return;
-
-        direction.Normalize();
-        RotateTowards(direction);
-    }
-
-    private void RotateTowards(Vector3 direction)
-    {
-        float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
-        float currentAngle = transform.eulerAngles.y;
-        float smoothedAngle = Mathf.LerpAngle(currentAngle, targetAngle, rotationSpeed * Time.deltaTime);
-        transform.rotation = Quaternion.Euler(0f, smoothedAngle, 0f);
+        a.y = 0f;
+        b.y = 0f;
+        return Vector3.Distance(a, b);
     }
 
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, chaseRadius);
-
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, stopChaseRadius);
+        Gizmos.DrawWireSphere(transform.position, followDistance);
 
         Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(transform.position, talkRadius);
+        Gizmos.DrawWireSphere(transform.position, greetDistance);
     }
 }
