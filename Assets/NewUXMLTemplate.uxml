@@ -1,5 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/uiuss.uss?fileID=7433441132597879392&amp;guid=d39ee7eb09c26f3488cf3330531c553e&amp;type=3#uiuss"/>
+    <ui:Label name="npc-intent-label" text="BIP  |  NEUTRO: seguindo você" class="npc-intent intent-neutro"/>
     <ui:VisualElement name="chat-root" class="chat-root">
         <ui:Label name="npc-name-label" text="NPC" class="chat-npc-name" style="height: 71px;"/>
         <ui:ScrollView name="chat-scroll" class="chat-scroll">

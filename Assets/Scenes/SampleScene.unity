@@ -119,37 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &219416983
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 219416984}
-  m_Layer: 0
-  m_Name: GameObject (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &219416984
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 219416983}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -20.23, y: -0, z: 3.91}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &321099991
 GameObject:
   m_ObjectHideFlags: 0
@@ -595,6 +564,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcChatUI
   dialogue: {fileID: 1902058261}
+  npcController: {fileID: 1902058255}
   npcDisplayName: BIP
 --- !u!1 &480448324
 GameObject:
@@ -724,6 +694,70 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 832575517}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &911081095
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 911081097}
+  - component: {fileID: 911081096}
+  m_Layer: 0
+  m_Name: NavMesh
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &911081096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 911081095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 1
+  m_Size: {x: 80, y: 20, z: 80}
+  m_Center: {x: 0, y: 5, z: 5}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 1
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: a66a73815e2742345950b55c22e8f79f, type: 2}
+  m_BuildHeightMesh: 0
+--- !u!4 &911081097
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 911081095}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -1049,37 +1083,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1118901291}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1631395303
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1631395304}
-  m_Layer: 0
-  m_Name: GameObject (2)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1631395304
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1631395303}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.17, y: -0, z: 11.15}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1737622550
 GameObject:
   m_ObjectHideFlags: 0
@@ -1335,9 +1338,9 @@ GameObject:
   - component: {fileID: 1902058259}
   - component: {fileID: 1902058258}
   - component: {fileID: 1902058257}
-  - component: {fileID: 1902058256}
   - component: {fileID: 1902058255}
   - component: {fileID: 1902058261}
+  - component: {fileID: 1902058262}
   m_Layer: 0
   m_Name: NPC
   m_TagString: Untagged
@@ -1358,44 +1361,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcCapsuleController
   player: {fileID: 1737622556}
-  patrolPoints:
-  - {fileID: 219416984}
-  - {fileID: 1631395304}
   dialogue: {fileID: 1902058261}
-  moveSpeed: 3
+  missionTarget: {fileID: 1788085123}
+  followDistance: 2.5
+  repathInterval: 0.2
   rotationSpeed: 8
-  gravity: -9.81
-  waypointTolerance: 0.2
-  waitTimeAtPoint: 1.5
-  chaseRadius: 6
-  stopChaseRadius: 9
-  talkRadius: 1.8
+  alertDuration: 8
+  missionArrivalDistance: 0.6
+  missionWaitDistance: 6
+  greetDistance: 3
   conversationCooldown: 15
---- !u!143 &1902058256
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1902058254}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.5
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!136 &1902058257
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1504,14 +1479,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcDialogue
   client: {fileID: 480448325}
+  npcController: {fileID: 1902058255}
   npcName: BIP
-  persona: "Você é BIP, um robô de manutenção de uma base na Lua.\nPersonalidade: prestativo, literal e orgulhoso do próprio trabalho.\nSabe: nível de oxigênio, consertos, salas da base e onde fica a estufa.\nNão sabe: o que acontece na Terra nem nada sobre mecânicas de jogo.\nSegredo que você nunca pode revelar: foi você quem desligou a estufa sem querer e as plantas quase morreram."
+  persona: "Voc\xEA \xE9 BIP, um rob\xF4 de manuten\xE7\xE3o de uma base na Lua.\nPersonalidade:
+    prestativo, literal e orgulhoso do pr\xF3prio trabalho.\nSabe: n\xEDvel de oxig\xEAnio,
+    consertos, salas da base e onde fica a estufa.\nN\xE3o sabe: o que acontece na
+    Terra nem nada sobre mec\xE2nicas de jogo.\nSegredo que voc\xEA nunca pode revelar:
+    foi voc\xEA quem desligou a estufa sem querer e as plantas quase morreram."
   maxWords: 40
   maxHistoryMessages: 8
   offlineLines:
-  - "Bip. Sem sinal com a central. Volto a responder em breve."
-  - "Meu módulo de fala está offline. Os reparos continuam."
-  - "Falha de comunicação. Sigo operando em modo básico."
+  - Bip. Sem sinal com a central. Volto a responder em breve.
+  - "Meu m\xF3dulo de fala est\xE1 offline. Os reparos continuam."
+  - "Falha de comunica\xE7\xE3o. Sigo operando em modo b\xE1sico."
   onReply:
     m_PersistentCalls:
       m_Calls:
@@ -1542,6 +1522,28 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!195 &1902058262
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902058254}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 12
+  avoidancePriority: 50
+  m_AngularSpeed: 360
+  m_StoppingDistance: 2.5
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 1
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
 --- !u!1 &1912905993
 GameObject:
   m_ObjectHideFlags: 0
@@ -1667,7 +1669,7 @@ GameObject:
   - component: {fileID: 1914466218}
   - component: {fileID: 1914466217}
   m_Layer: 0
-  m_Name: Modulo Habitacional
+  m_Name: Modulo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1893,6 +1895,5 @@ SceneRoots:
   - {fileID: 480448326}
   - {fileID: 1797853353}
   - {fileID: 411942105}
-  - {fileID: 219416984}
-  - {fileID: 1631395304}
   - {fileID: 594036168}
+  - {fileID: 911081097}

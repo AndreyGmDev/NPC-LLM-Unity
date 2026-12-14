@@ -55,3 +55,46 @@
 .chat-send-button {
     width: 70px;
 }
+
+.npc-intent {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border-left-width: 6px;
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: white;
+    background-color: rgba(20, 20, 20, 0.85);
+}
+
+.npc-intent.intent-neutro {
+    border-left-color: rgb(120, 200, 120);
+}
+
+.npc-intent.intent-alerta {
+    border-left-color: rgb(255, 80, 80);
+    background-color: rgba(150, 20, 20, 0.9);
+}
+
+.npc-intent.intent-missao {
+    border-left-color: rgb(90, 170, 255);
+    background-color: rgba(20, 50, 110, 0.9);
+}
+
+.chat-root.intent-neutro {
+    border-width: 2px;
+    border-color: rgba(120, 200, 120, 0.6);
+}
+
+.chat-root.intent-alerta {
+    border-width: 2px;
+    border-color: rgb(255, 80, 80);
+    background-color: rgba(70, 10, 10, 0.9);
+}
+
+.chat-root.intent-missao {
+    border-width: 2px;
+    border-color: rgb(90, 170, 255);
+}
